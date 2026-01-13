@@ -1,0 +1,53 @@
+<div class="tasks-container">
+  <header class="header">
+    <h1>Mes Tâches</h1>
+    <div class="header-actions">
+      <span class="user-email">{{ (user$ | async)?.email }}</span>
+      <button class="btn-logout" (click)="onLogout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <div class="add-task-section">
+    <button class="btn-add" (click)="onAddTask()" *ngIf="!showForm">
+      + Ajouter une tâche
+    </button>
+  </div>
+
+  <app-task-form
+    *ngIf="showForm"
+    [task]="editingTask"
+    (close)="onFormClose()"
+  ></app-task-form>
+
+  <section class="tasks-section">
+    <h2>Tâches en cours</h2>
+    <div class="tasks-list">
+      <app-task-item
+        *ngFor="let task of activeTasks$ | async"
+        [task]="task"
+        (toggle)="onToggleComplete($event)"
+        (edit)="onEditTask($event)"
+        (delete)="onDeleteTask($event)"
+      ></app-task-item>
+      <p class="empty-message" *ngIf="(activeTasks$ | async)?.length === 0">
+        Aucune tâche en cours. Ajoutez-en une !
+      </p>
+    </div>
+  </section>
+
+  <section class="tasks-section completed">
+    <h2>Tâches terminées</h2>
+    <div class="tasks-list">
+      <app-task-item
+        *ngFor="let task of completedTasks$ | async"
+        [task]="task"
+        (toggle)="onToggleComplete($event)"
+        (edit)="onEditTask($event)"
+        (delete)="onDeleteTask($event)"
+      ></app-task-item>
+      <p class="empty-message" *ngIf="(completedTasks$ | async)?.length === 0">
+        Aucune tâche terminée
+      </p>
+    </div>
+  </section>
+</div>
